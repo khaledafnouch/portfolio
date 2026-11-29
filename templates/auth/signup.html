@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Inscription | Khaled Afnouch{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1 data-fr="Créer un compte" data-ar="إنشاء حساب زائر">Créer un compte</h1>
+    <p class="auth-sub"
+       data-fr="Inscrivez-vous pour accéder aux ressources et suivre vos demandes"
+       data-ar="سجل حساباً للوصول إلى الموارد ومتابعة طلباتك">
+      Inscrivez-vous pour accéder aux ressources et suivre vos demandes
+    </p>
+
+    {% if error == "mismatch" %}
+      <div class="alert-error" data-fr="Les mots de passe ne correspondent pas." data-ar="كلمتا المرور غير متطابقتين.">
+        Les mots de passe ne correspondent pas.
+      </div>
+    {% elif error == "username_taken" %}
+      <div class="alert-error" data-fr="Ce nom d'utilisateur est déjà utilisé." data-ar="اسم المستخدم مستخدم بالفعل.">
+        Ce nom d'utilisateur est déjà utilisé.
+      </div>
+    {% elif error == "email_taken" %}
+      <div class="alert-error" data-fr="Cette adresse e-mail est déjà utilisée." data-ar="البريد الإلكتروني مستخدم بالفعل.">
+        Cette adresse e-mail est déjà utilisée.
+      </div>
+    {% elif error == "missing" %}
+      <div class="alert-error" data-fr="Veuillez remplir tous les champs." data-ar="يرجى ملء جميع الحقول.">
+        Veuillez remplir tous les champs.
+      </div>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      <input type="text" name="username" required
+             data-placeholder-fr="Nom d'utilisateur"
+             data-placeholder-ar="اسم المستخدم"
+             placeholder="Nom d'utilisateur" />
+
+      <input type="email" name="email" required
+             data-placeholder-fr="Adresse e-mail"
+             data-placeholder-ar="البريد الإلكتروني"
+             placeholder="Adresse e-mail" />
+
+      <input type="password" name="password1" required
+             data-placeholder-fr="Mot de passe"
+             data-placeholder-ar="كلمة المرور"
+             placeholder="Mot de passe" />
+
+      <input type="password" name="password2" required
+             data-placeholder-fr="Confirmer le mot de passe"
+             data-placeholder-ar="تأكيد كلمة المرور"
+             placeholder="Confirmer le mot de passe" />
+
+      <button type="submit" class="btn-primary full-width"
+              data-fr="S'inscrire" data-ar="إنشاء الحساب">
+        S'inscrire
+      </button>
+    </form>
+
+    <p class="auth-footer-text">
+      <span data-fr="Déjà inscrit ?" data-ar="لديك حساب بالفعل؟">Déjà inscrit ?</span>
+      <a href="{% url 'login' %}" data-fr="Se connecter" data-ar="تسجيل الدخول">Se connecter</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

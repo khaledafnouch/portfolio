@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin | Khaled Afnouch{% endblock %}
+
+{% block content %}
+<section class="dash-wrapper">
+  <div class="container">
+
+    <div class="dash-topbar">
+      <div>
+        <h1 data-fr="Tableau de bord" data-ar="لوحة التحكم">Tableau de bord</h1>
+        <p class="muted" data-fr="Bienvenue, {{ user.username }}" data-ar="مرحباً، {{ user.username }}">
+          Bienvenue, {{ user.username }}
+        </p>
+      </div>
+      <div class="dash-topbar-actions">
+        <a href="{% url 'home' %}" class="btn-outline btn-sm" data-fr="Voir le site" data-ar="معاينة الموقع">Voir le site</a>
+        <a href="/admin/" class="btn-outline btn-sm">Django Admin</a>
+      </div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label" data-fr="Services" data-ar="الخدمات">Services</span>
+        <strong class="stat-value">{{ services.count }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-fr="Templates Gratuits" data-ar="قوالب مجانية">Templates Gratuits</span>
+        <strong class="stat-value">{{ free_count }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-fr="Templates Payants" data-ar="قوالب مدفوعة">Templates Payants</span>
+        <strong class="stat-value">{{ paid_count }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-fr="Demandes & Messages" data-ar="الطلبات والرسائل">Demandes & Messages</span>
+        <strong class="stat-value">{{ inquiries.count }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-fr="Visiteurs inscrits" data-ar="الزوار المسجلون">Visiteurs inscrits</span>
+        <strong class="stat-value">{{ users_count }}</strong>
+      </div>
+    </div>
+
+    <!-- قسم إضافة قالب أو تطبيق جديد -->
+    <div class="dash-panel">
+      <h2 data-fr="Ajouter un Template / Application" data-ar="إضافة قالب أو تطبيق جديد">
+        Ajouter un Template / Application
+      </h2>
+      <form method="post" enctype="multipart/form-data" class="dash-form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_template" />
+
+        <input type="text" name="title_fr" required placeholder="Titre (Français)" />
+        <input type="text" name="title_ar" required placeholder="العنوان (بالعربية)" />
+
+        <input type="text" name="short_desc_fr" required placeholder="Description courte (FR)" />
+        <input type="text" name="short_desc_ar" required placeholder="وصف مختصر (AR)" />
+
+        <textarea name="about_fr" rows="3" placeholder="À propos détaillé (FR)"></textarea>
+        <textarea name="about_ar" rows="3" placeholder="تفاصيل حول المشروع (AR)"></textarea>
+
+        <textarea name="features_fr" rows="3" placeholder="Fonctionnalités FR (une par ligne)"></textarea>
+        <textarea name="features_ar" rows="3" placeholder="المزايا بالعربية (ميزة في كل سطر)"></textarea>
+
+        <select name="pricing_type">
+          <option value="free">Gratuit / مجاني</option>
+          <option value="paid">Payant / مدفوع</option>
+        </select>
+
+        <input type="number" step="0.01" name="price" value="0" placeholder="Prix (TND)" />
+        <input type="text" name="tech_stack" value="Django • HTML/CSS • JS" placeholder="Technologies" />
+        <input type="url" name="demo_url" placeholder="Lien Démo (https://...)" />
+
+        <label class="file-field">
+          <span data-fr="Image de couverture" data-ar="صورة الغلاف">Image de couverture</span>
+          <input type="file" name="thumbnail" accept="image/*" />
+        </label>
+
+        <label class="file-field">
+          <span data-fr="Fichier ZIP (si gratuit)" data-ar="ملف ZIP (للمجاني)">Fichier ZIP (si gratuit)</span>
+          <input type="file" name="download_file" accept=".zip,.rar,.7z" />
+        </label>
+
+        <button type="submit" class="btn-primary full-span"
+                data-fr="Publier le projet" data-ar="نشر المشروع">
+          Publier le projet
+        </button>
+      </form>
+    </div>
+
+    <!-- قائمة القوالب والتطبيقات الحالية -->
+    <div class="dash-panel">
+      <h2 data-fr="Templates & Applications publiés" data-ar="القوالب والتطبيقات المنشورة">
+        Templates & Applications publiés
+      </h2>
+      <div class="table-responsive">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Type</th>
+              <th>Prix</th>
+              <th>Stack</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr>
+              <td>{{ item.title_fr }} / {{ item.title_ar }}</td>
+              <td>
+                <span class="badge {% if item.pricing_type == 'paid' %}badge-paid{% else %}badge-free{% endif %}">
+                  {{ item.get_pricing_type_display }}
+                </span>
+              </td>
+              <td>{{ item.price }} TND</td>
+              <td>{{ item.tech_stack }}</td>
+              <td>
+                <form method="post" action="{% url 'delete_template_item' item.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-danger btn-sm">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Aucun élément publié.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- قسم إضافة وإدارة الخدمات -->
+    <div class="dash-panel">
+      <h2 data-fr="Gérer les Services" data-ar="إدارة الخدمات">Gérer les Services</h2>
+      <form method="post" class="dash-form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_service" />
+        <input type="text" name="title_fr" required placeholder="Titre du service (FR)" />
+        <input type="text" name="title_ar" required placeholder="عنوان الخدمة (AR)" />
+        <textarea name="description_fr" rows="2" required placeholder="Description (FR)"></textarea>
+        <textarea name="description_ar" rows="2" required placeholder="وصف الخدمة (AR)"></textarea>
+        <input type="number" name="order" value="0" placeholder="Ordre d'affichage" />
+        <button type="submit" class="btn-primary" data-fr="Ajouter le service" data-ar="إضافة الخدمة">
+          Ajouter le service
+        </button>
+      </form>
+
+      <div class="table-responsive" style="margin-top: 1.25rem;">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Service (FR)</th>
+              <th>الخدمة (AR)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in services %}
+            <tr>
+              <td>{{ s.title_fr }}</td>
+              <td>{{ s.title_ar }}</td>
+              <td>
+                <form method="post" action="{% url 'delete_service' s.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-danger btn-sm">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Aucun service.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- قسم رسائل وطلبات الزوار -->
+    <div class="dash-panel">
+      <h2 data-fr="Demandes & Messages reçus" data-ar="الطلبات والرسائل الواردة">
+        Demandes & Messages reçus
+      </h2>
+      <div class="table-responsive">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>E-mail</th>
+              <th>Sujet</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for msg in inquiries %}
+            <tr>
+              <td>{{ msg.name }}</td>
+              <td>{{ msg.email }}</td>
+              <td>{{ msg.subject|default:"-" }}</td>
+              <td>{{ msg.message }}</td>
+              <td>{{ msg.created_at|date:"d/m/Y H:i" }}</td>
+              <td>
+                <form method="post" action="{% url 'delete_inquiry' msg.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-danger btn-sm">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">Aucune demande reçue.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

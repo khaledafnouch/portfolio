@@ -135,3 +135,11 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+LOGIN_URL = "login"
+LOGOUT_REDIRECT_URL = "home"
+
+# أثناء التطوير: يطبع رابط إعادة تعيين كلمة المرور في الطرفية
+#EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+#DEFAULT_FROM_EMAIL = "Khaled Afnouch <noreply@khaledafnouch.tn>"
+
