@@ -1,172 +1,207 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Khaled Afnouch | Services, Templates & Apps{% endblock %}
+{% block title %}Khaled Afnouch | Portfolio, Templates & Apps{% endblock %}
 
 {% block content %}
-<!-- Hero -->
+<!-- Hero Section -->
 <section class="hero">
   <div class="container hero-content">
-    <h1 data-fr="Développeur Web & Créateur de Solutions Prêtes à l'Emploi"
-        data-ar="مطور ويب ومصمم حلول وتطبيقات جاهزة">
-      Développeur Web & Créateur de Solutions Prêtes à l'Emploi
+    <span class="hero-tag"
+          data-fr="Développement Web • Templates • Applications"
+          data-ar="تطوير الويب • قوالب جاهزة • تطبيقات">
+      Développement Web • Templates • Applications
+    </span>
+
+    <h1 data-fr="Des solutions web modernes et des templates prêts à l'emploi"
+        data-ar="حلول ويب عصرية وقوالب وتطبيقات جاهزة للاستخدام">
+      Des solutions web modernes et des templates prêts à l'emploi
     </h1>
-    <p data-fr="Services sur mesure ainsi que templates et applications gratuits ou payants."
-       data-ar="خدمات تطوير مخصصة بالإضافة إلى قوالب وتطبيقات جاهزة مجانية ومدفوعة.">
-      Services sur mesure ainsi que templates et applications gratuits ou payants.
+
+    <p data-fr="Je conçois et développe des sites web, des applications et des modèles gratuits ou payants avec une architecture propre et bilingue (FR / AR)."
+       data-ar="أصمم وأطور مواقع وتطبيقات وقوالب مجانية ومدفوعة ببنية نظيفة ودعم كامل للغتين الفرنسية والعربية.">
+      Je conçois et développe des sites web, des applications et des modèles gratuits ou payants avec une architecture propre et bilingue (FR / AR).
     </p>
+
     <div class="hero-actions">
       <a href="#templates" class="btn-primary"
          data-fr="Explorer les templates" data-ar="تصفح القوالب والتطبيقات">
         Explorer les templates
       </a>
       <a href="#contact" class="btn-outline"
-         data-fr="Demander un service" data-ar="اطلب خدمة">
-        Demander un service
+         data-fr="Demander un projet" data-ar="اطلب مشروعك الآن">
+        Demander un projet
       </a>
     </div>
   </div>
 </section>
 
-<!-- Services -->
+<!-- Services Section -->
 <section id="services" class="section">
   <div class="container">
-    <h2 class="section-title" data-fr="Mes Services" data-ar="خدماتي">Mes Services</h2>
+    <div class="section-header">
+      <h2 class="section-title" data-fr="Mes Services" data-ar="خدماتي">Mes Services</h2>
+      <p class="section-subtitle"
+         data-fr="Accompagnement complet de l'idée jusqu'au déploiement"
+         data-ar="مرافقة متكاملة من الفكرة وحتى الإطلاق">
+        Accompagnement complet de l'idée jusqu'au déploiement
+      </p>
+    </div>
+
     <div class="services-grid">
       {% for service in services %}
-      <div class="card">
-        <h3 data-fr="{{ service.title_fr }}" data-ar="{{ service.title_ar }}">
-          {{ service.title_fr }}
-        </h3>
-        <p data-fr="{{ service.description_fr }}" data-ar="{{ service.description_ar }}">
-          {{ service.description_fr }}
-        </p>
-      </div>
+      <article class="card">
+        <h3 data-fr="{{ service.title_fr }}" data-ar="{{ service.title_ar }}">{{ service.title_fr }}</h3>
+        <p data-fr="{{ service.description_fr }}" data-ar="{{ service.description_ar }}">{{ service.description_fr }}</p>
+      </article>
       {% empty %}
-      <div class="card">
-        <h3 data-fr="Applications Web & Gestion" data-ar="تطبيقات الويب وأنظمة الإدارة">
-          Applications Web & Gestion
-        </h3>
-        <p data-fr="Développement d'applications web et tableaux de bord adaptés à vos besoins."
-           data-ar="تطوير تطبيقات ويب ولوحات تحكم مناسبة لنشاطك.">
-          Développement d'applications web et tableaux de bord adaptés à vos besoins.
+      <article class="card">
+        <h3 data-fr="Sites Web & Applications" data-ar="مواقع وتطبيقات الويب">Sites Web & Applications</h3>
+        <p data-fr="Création de sites vitrines, boutiques et applications web sur mesure."
+           data-ar="برمجة مواقع تعريفية ومتاجر وتطبيقات ويب مخصصة.">
+          Création de sites vitrines, boutiques et applications web sur mesure.
         </p>
-      </div>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- Templates & Apps (Gratuit / Payant) -->
-<section id="templates" class="section bg-alt">
+<!-- Templates & Applications Section -->
+<section id="templates" class="section section-alt">
   <div class="container">
-    <h2 class="section-title" data-fr="Templates & Applications" data-ar="القوالب والتطبيقات الجاهزة">
-      Templates & Applications
-    </h2>
+    <div class="section-header">
+      <h2 class="section-title"
+          data-fr="Templates & Applications"
+          data-ar="القوالب والتطبيقات">
+        Templates & Applications
+      </h2>
+      <p class="section-subtitle"
+         data-fr="Cliquez sur un projet pour voir À propos, essayer la démo, télécharger ou commander"
+         data-ar="اضغط على أي مشروع لعرض حول المشروع، أو التجربة، أو التحميل، أو الطلب">
+        Cliquez sur un projet pour voir À propos, essayer la démo, télécharger ou commander
+      </p>
+    </div>
 
-    <div class="filters" role="group" aria-label="Filtrer par type">
+    <!-- Filter Buttons -->
+    <div class="filter-bar" role="group" aria-label="Filtrer par type">
       <button type="button" class="filter-btn active" data-filter="all">Tous</button>
-      <button type="button" class="filter-btn" data-filter="free" data-fr="Gratuit" data-ar="مجاني">Gratuit</button>
-      <button type="button" class="filter-btn" data-filter="paid" data-fr="Payant" data-ar="مدفوع">Payant</button>
+      <button type="button" class="filter-btn" data-filter="free" data-fr="Gratuits" data-ar="مجانية">Gratuits</button>
+      <button type="button" class="filter-btn" data-filter="paid" data-fr="Payants" data-ar="مدفوعة">Payants</button>
     </div>
 
-    <div class="products-grid" id="products-grid">
+    <div class="products-grid">
       {% for item in items %}
+      <article class="product-card"
+               data-type="{{ item.pricing_type }}"
+               data-title-fr="{{ item.title_fr }}"
+               data-title-ar="{{ item.title_ar }}"
+               data-about-fr="{{ item.about_fr|default:item.short_desc_fr }}"
+               data-about-ar="{{ item.about_ar|default:item.short_desc_ar }}"
+               data-features-fr="{{ item.features_fr }}"
+               data-features-ar="{{ item.features_ar }}"
+               data-stack="{{ item.tech_stack }}"
+               data-pricing="{{ item.pricing_type }}"
+               data-price="{{ item.price }}"
+               data-demo="{{ item.demo_url|default:'' }}"
+               data-download="{% if item.pricing_type == 'free' and item.download_file %}{% url 'download_template_file' item.pk %}{% endif %}">
 
+        {% if item.thumbnail %}
+        <div class="card-thumb">
+          <img src="{{ item.thumbnail.url }}" alt="{{ item.title_fr }}" loading="lazy" />
+        </div>
+        {% endif %}
 
+        <div class="card-top">
+          {% if item.pricing_type == "paid" %}
+            <span class="badge badge-paid" data-fr="Payant" data-ar="مدفوع">Payant</span>
+            <span class="price">{{ item.price }} TND</span>
+          {% else %}
+            <span class="badge badge-free" data-fr="Gratuit" data-ar="مجاني">Gratuit</span>
+            <span class="price" data-fr="0 TND" data-ar="مجاني">0 TND</span>
+          {% endif %}
+        </div>
 
+        <h3 data-fr="{{ item.title_fr }}" data-ar="{{ item.title_ar }}">{{ item.title_fr }}</h3>
+        <p data-fr="{{ item.short_desc_fr }}" data-ar="{{ item.short_desc_ar }}">{{ item.short_desc_fr }}</p>
 
-<article class="product-card"
-         data-type="{{ item.pricing_type }}"
-         data-title-fr="{{ item.title_fr }}"
-         data-title-ar="{{ item.title_ar }}"
-         data-about-fr="{{ item.about_fr|default:item.short_desc_fr }}"
-         data-about-ar="{{ item.about_ar|default:item.short_desc_ar }}"
-         data-features-fr="{{ item.features_fr }}"
-         data-features-ar="{{ item.features_ar }}"
-         data-stack="{{ item.tech_stack }}"
-         data-pricing="{{ item.pricing_type }}"
-         data-price="{{ item.price }}"
-         data-demo="{{ item.demo_url|default:'' }}"
-         data-download="{% if item.pricing_type == 'free' and item.download_file %}{{ item.download_file.url }}{% endif %}">
-
-  {% if item.thumbnail %}
-  <div class="card-thumb">
-    <img src="{{ item.thumbnail.url }}" alt="{{ item.title_fr }}" loading="lazy" />
-  </div>
-  {% endif %}
-
-  <div class="card-top">
-    {% if item.pricing_type == "paid" %}
-      <span class="badge badge-paid" data-fr="Payant" data-ar="مدفوع">Payant</span>
-      <span class="price">{{ item.price }} TND</span>
-    {% else %}
-      <span class="badge badge-free" data-fr="Gratuit" data-ar="مجاني">Gratuit</span>
-      <span class="price" data-fr="0 TND" data-ar="مجاني">0 TND</span>
-    {% endif %}
-  </div>
-
-  <h3 data-fr="{{ item.title_fr }}" data-ar="{{ item.title_ar }}">{{ item.title_fr }}</h3>
-  <p data-fr="{{ item.short_desc_fr }}" data-ar="{{ item.short_desc_ar }}">{{ item.short_desc_fr }}</p>
-
-  <div class="card-footer">
-    <span class="stack">{{ item.tech_stack }}</span>
-    <button type="button" class="btn-outline btn-sm open-about-btn"
-            data-fr="À propos" data-ar="حول المشروع">
-      À propos
-    </button>
-  </div>
-</article>
-
-      
+        <div class="card-footer">
+          <span class="stack">{{ item.tech_stack }}</span>
+          <button type="button" class="btn-outline btn-sm open-about-btn"
+                  data-fr="À propos" data-ar="حول المشروع">
+            À propos
+          </button>
+        </div>
+      </article>
+      {% empty %}
+      <p class="empty-msg"
+         data-fr="Aucun template ou application disponible pour le moment."
+         data-ar="لا توجد قوالب أو تطبيقات منشورة حالياً.">
+        Aucun template ou application disponible pour le moment.
+      </p>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- Contact / Commande -->
+<!-- Contact / Order Section -->
 <section id="contact" class="section">
-  <div class="container">
-    <h2 class="section-title" data-fr="Contact & Commandes" data-ar="التواصل وطلبات الخدمات والقوالب">
-      Contact & Commandes
-    </h2>
+  <div class="container contact-container">
+    <div class="section-header">
+      <h2 class="section-title" data-fr="Contact & Commande" data-ar="تواصل معي أو اطلب مشروعاً">
+        Contact & Commande
+      </h2>
+      <p class="section-subtitle"
+         data-fr="Envoyez votre demande ou choisissez un template / application"
+         data-ar="أرسل رسالتك أو اختر قالباً أو تطبيقاً لطلب شراؤه">
+        Envoyez votre demande ou choisissez un template / application
+      </p>
+    </div>
 
-    <form id="contact-form" class="contact-form" method="post" action="{% url 'home' %}#contact">
+    {% if submitted %}
+    <div id="form-status" class="form-status success"
+         data-fr="Votre demande a bien été envoyée. Merci !"
+         data-ar="تم إرسال طلبك بنجاح. شكراً لتواصلك!">
+      Votre demande a bien été envoyée. Merci !
+    </div>
+    {% else %}
+    <div id="form-status" class="form-status" aria-live="polite"></div>
+    {% endif %}
+
+    <form id="contact-form" method="post" action="{% url 'home' %}#contact" class="contact-form">
       {% csrf_token %}
-      <input type="text" name="name" required
-             data-placeholder-fr="Votre nom complet" data-placeholder-ar="الاسم الكامل"
-             placeholder="Votre nom complet" />
 
-      <input type="email" name="email" required
-             data-placeholder-fr="Votre adresse e-mail" data-placeholder-ar="البريد الإلكتروني"
-             placeholder="Votre adresse e-mail" />
+      <div class="form-row">
+        <input type="text" name="name" required
+               data-placeholder-fr="Votre nom complet"
+               data-placeholder-ar="الاسم الكامل"
+               placeholder="Votre nom complet" />
+
+        <input type="email" name="email" required
+               data-placeholder-fr="Votre adresse e-mail"
+               data-placeholder-ar="البريد الإلكتروني"
+               placeholder="Votre adresse e-mail" />
+      </div>
 
       <input type="text" id="selected-subject" name="subject"
-             data-placeholder-fr="Service ou template souhaité (optionnel)"
-             data-placeholder-ar="الخدمة أو القالب المطلوب (اختياري)"
-             placeholder="Service ou template souhaité (optionnel)" />
+             data-placeholder-fr="Sujet ou nom du template / application"
+             data-placeholder-ar="الموضوع أو اسم القالب / التطبيق"
+             placeholder="Sujet ou nom du template / application" />
 
-      <textarea name="message" rows="4" required
-                data-placeholder-fr="Décrivez votre besoin ou votre demande..."
-                data-placeholder-ar="اشرح طلبك أو تفاصيل المشروع..."
-                placeholder="Décrivez votre besoin ou votre demande..."></textarea>
+      <textarea name="message" rows="5" required
+                data-placeholder-fr="Décrivez votre besoin ou votre commande..."
+                data-placeholder-ar="اكتب تفاصيل طلبك أو استفسارك..."
+                placeholder="Décrivez votre besoin ou votre commande..."></textarea>
 
       <button type="submit" class="btn-primary"
               data-fr="Envoyer la demande" data-ar="إرسال الطلب">
         Envoyer la demande
       </button>
-
-      {% if submitted %}
-      <p class="form-status"
-         data-fr="Votre demande a bien été enregistrée."
-         data-ar="تم تسجيل طلبك بنجاح.">
-        Votre demande a bien été enregistrée.
-      </p>
-      {% endif %}
     </form>
   </div>
 </section>
 
-
+<!-- About / Project Modal -->
 <div id="project-modal" class="modal-backdrop" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button type="button" id="modal-close" class="modal-close" aria-label="Fermer">&times;</button>
@@ -192,7 +227,7 @@
         Essayer (Démo)
       </a>
 
-      <a id="modal-download-link" href="#" download class="btn-primary hidden"
+      <a id="modal-download-link" href="#" class="btn-primary hidden"
          data-fr="Télécharger" data-ar="تحميل">
         Télécharger
       </a>
@@ -204,5 +239,4 @@
     </div>
   </div>
 </div>
-
 {% endblock %}

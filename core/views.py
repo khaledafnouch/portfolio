@@ -6,9 +6,9 @@ from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 from .models import Inquiry, Service, TemplateItem
-
-
-
+from django.http import FileResponse, Http404
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 
 
 
@@ -91,7 +91,11 @@ def home(request):
 
 
 def login_view(request):
+    next_url = request.GET.get("next") or request.POST.get("next")
+
     if request.user.is_authenticated:
+        if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+            return redirect(next_url)
         if request.user.is_staff or request.user.is_superuser:
             return redirect("dashboard")
         return redirect("home")
@@ -101,7 +105,6 @@ def login_view(request):
         identifier = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
 
-        # السماح بتسجيل الدخول باسم المستخدم أو البريد الإلكتروني
         username = identifier
         if "@" in identifier:
             matched_user = User.objects.filter(email__iexact=identifier).first()
@@ -111,15 +114,21 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
+            if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+                return redirect(next_url)
             if user.is_staff or user.is_superuser:
                 return redirect("dashboard")
             return redirect("home")
         else:
             error = "invalid"
 
-    return render(request, "auth/login.html", {"error": error})
+    return render(request, "auth/login.html", {"error": error, "next": next_url or ""})
 
 
+
+
+
+  
 def signup_view(request):
     if request.user.is_authenticated:
         if request.user.is_staff or request.user.is_superuser:
@@ -237,3 +246,21 @@ def delete_inquiry(request, pk):
     if request.method == "POST":
         get_object_or_404(Inquiry, pk=pk).delete()
     return redirect("dashboard") 
+
+
+
+def download_template_file(request, pk):
+    item = get_object_or_404(TemplateItem, pk=pk, is_active=True)
+
+    if item.pricing_type != "free" or not item.download_file:
+        raise Http404("Fichier indisponible.")
+
+    if not request.user.is_authenticated:
+        login_url = reverse("login")
+        return redirect(f"{login_url}?next={request.path}")
+
+    return FileResponse(
+        item.download_file.open("rb"),
+        as_attachment=True,
+        filename=item.download_file.name.split("/")[-1],
+    )

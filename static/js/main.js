@@ -9,8 +9,6 @@ const menuToggleBtn = document.getElementById("menu-toggle");
 const navLinksContainer = document.getElementById("nav-links");
 const navLinks = document.querySelectorAll(".nav-link");
 
-
-
 const modal = document.getElementById("project-modal");
 const modalCloseBtn = document.getElementById("modal-close");
 const modalTitle = document.getElementById("modal-title");
@@ -23,35 +21,41 @@ const modalDemoLink = document.getElementById("modal-demo-link");
 const modalDownloadLink = document.getElementById("modal-download-link");
 const modalOrderBtn = document.getElementById("modal-order-btn");
 
-
-
 // اللغة الافتراضية الفرنسية (fr) مع دعم العربية (ar)
 let currentLang = localStorage.getItem("site_lang") || "fr";
 let activeFilter = "all";
 
+/**
+ * @param {string} lang
+ */
 function updateFilterButtonsText(lang) {
   filterButtons.forEach((btn) => {
     const filterType = btn.getAttribute("data-filter");
     if (filterType === "all") {
       btn.textContent = lang === "fr" ? "Tous" : "الكل";
     } else {
-      btn.textContent = btn.getAttribute(`data-${lang}`);
+      btn.textContent = btn.getAttribute(`data-${lang}`) || "";
     }
   });
 }
 
+/**
+ * @param {string} lang
+ */
 function applyLanguage(lang) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-fr][data-ar]").forEach((el) => {
     if (!el.classList.contains("filter-btn")) {
-      el.textContent = el.getAttribute(`data-${lang}`);
+      el.textContent = el.getAttribute(`data-${lang}`) || "";
     }
   });
 
   document.querySelectorAll("[data-placeholder-fr][data-placeholder-ar]").forEach((el) => {
-    el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
+    /** @type {HTMLInputElement | HTMLTextAreaElement} */
+    const inputEl = /** @type {any} */ (el);
+    inputEl.placeholder = el.getAttribute(`data-placeholder-${lang}`) || "";
   });
 
   updateFilterButtonsText(lang);
@@ -62,6 +66,9 @@ function applyLanguage(lang) {
   localStorage.setItem("site_lang", lang);
 }
 
+/**
+ * @param {string} filterType
+ */
 function filterProducts(filterType) {
   activeFilter = filterType;
 
@@ -76,62 +83,7 @@ function filterProducts(filterType) {
   });
 }
 
-if (langToggleBtn) {
-  langToggleBtn.addEventListener("click", () => {
-    currentLang = currentLang === "fr" ? "ar" : "fr";
-    applyLanguage(currentLang);
-  });
-}
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterProducts(btn.getAttribute("data-filter"));
-  });
-});
-
-// تعبئة حقل الموضوع تلقائياً عند اختيار قالب أو تطبيق والانتقال للنموذج
-selectItemButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const itemLabel = btn.getAttribute(`data-item-${currentLang}`);
-    if (subjectInput && itemLabel) {
-      subjectInput.value = itemLabel;
-    }
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-});
-
-// قائمة الهاتف للهيدر
-if (menuToggleBtn && navLinksContainer) {
-  menuToggleBtn.addEventListener("click", () => {
-    const isOpen = navLinksContainer.classList.toggle("open");
-    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinksContainer.classList.remove("open");
-      menuToggleBtn.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-// ظل الهيدر عند التمرير
-window.addEventListener("scroll", () => {
-  if (!navbar) return;
-  navbar.classList.toggle("scrolled", window.scrollY > 12);
-});
-
-// التهيئة عند تحميل الصفحة
-applyLanguage(currentLang);
-filterProducts(activeFilter);
-
-
-
-
-
+/** @param {HTMLElement} card */
 function openProjectModal(card) {
   if (!modal) return;
 
@@ -184,6 +136,7 @@ function openProjectModal(card) {
       modalDemoLink.textContent = currentLang === "fr" ? "Essayer (Démo)" : "تجربة مباشرة";
       modalDemoLink.classList.remove("hidden");
     } else {
+      modalDemoLink.href = "#";
       modalDemoLink.classList.add("hidden");
     }
   }
@@ -194,6 +147,7 @@ function openProjectModal(card) {
       modalDownloadLink.textContent = currentLang === "fr" ? "Télécharger" : "تحميل";
       modalDownloadLink.classList.remove("hidden");
     } else {
+      modalDownloadLink.href = "#";
       modalDownloadLink.classList.add("hidden");
     }
   }
@@ -227,6 +181,32 @@ function closeProjectModal() {
   modal.setAttribute("aria-hidden", "true");
 }
 
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", () => {
+    currentLang = currentLang === "fr" ? "ar" : "fr";
+    applyLanguage(currentLang);
+  });
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterProducts(btn.getAttribute("data-filter") || "all");
+  });
+});
+
+selectItemButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const itemLabel = btn.getAttribute(`data-item-${currentLang}`);
+    if (subjectInput && itemLabel) {
+      subjectInput.value = itemLabel;
+    }
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
 productCards.forEach((card) => {
   card.addEventListener("click", (e) => {
     const target = /** @type {HTMLElement | null} */ (e.target);
@@ -244,3 +224,28 @@ if (modal) {
     if (e.target === modal) closeProjectModal();
   });
 }
+
+// قائمة الهاتف للهيدر
+if (menuToggleBtn && navLinksContainer) {
+  menuToggleBtn.addEventListener("click", () => {
+    const isOpen = navLinksContainer.classList.toggle("open");
+    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinksContainer.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// ظل الهيدر عند التمرير
+window.addEventListener("scroll", () => {
+  if (!navbar) return;
+  navbar.classList.toggle("scrolled", window.scrollY > 12);
+});
+
+// التهيئة عند تحميل الصفحة
+applyLanguage(currentLang);
+filterProducts(activeFilter);

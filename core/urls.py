@@ -48,6 +48,9 @@ urlpatterns = [
         name="password_reset_complete",
     ),
 
+    path("download/<int:pk>/", views.download_template_file, name="download_template_file"),
+
+
     # لوحة التحكم المتكاملة (Dashboard)
     path("dashboard/", views.dashboard, name="dashboard"),
     path("dashboard/service/delete/<int:pk>/", views.delete_service, name="delete_service"),

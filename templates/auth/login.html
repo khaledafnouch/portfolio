@@ -42,6 +42,10 @@
               data-fr="Se connecter" data-ar="دخول">
         Se connecter
       </button>
+      {% if next %}
+  <input type="hidden" name="next" value="{{ next }}" />
+{% endif %}
+
     </form>
 
     <p class="auth-footer-text">
