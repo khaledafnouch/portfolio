@@ -1,0 +1,30 @@
+
+
+<header class="navbar" id="main-navbar">
+  <div class="container nav-content">
+    <a href="{% url 'home' %}" class="logo" data-fr="Khaled Afnouch" data-ar="خالد عفنوش">
+      Khaled Afnouch
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+      <a href="#services" class="nav-link" data-fr="Services" data-ar="الخدمات">Services</a>
+      <a href="#templates" class="nav-link" data-fr="Templates & Apps" data-ar="القوالب والتطبيقات">Templates & Apps</a>
+      <a href="#contact" class="nav-link" data-fr="Contact" data-ar="تواصل معي">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="lang-toggle" class="btn-lang">العربية</button>
+
+      <button type="button"
+              id="menu-toggle"
+              class="btn-menu"
+              aria-expanded="false"
+              aria-controls="nav-links"
+              aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
